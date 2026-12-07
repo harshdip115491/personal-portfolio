@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07132f">
+    <meta name="description" content="Four projects by Harshdip Pramod Patil: Life+Link, BorrowBox, MediRoot and EcoRide.">
+    <title >Showcase | TECHO'S WORLD</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* SHOWCASE PAGE ONLY: self-contained, same look as the About page */
+        * { box-sizing: border-box; margin: 0; padding: 0 }
+        html { scroll-behavior: smooth; scroll-padding-top: 20px }
+        body { min-height: 100vh; overflow-x: hidden; background: #050b1d; color: #eaf3ff; font-family: 'Space Grotesk', sans-serif }
+        a { text-decoration: none; color: inherit }
+
+        .shell { position: relative; isolation: isolate; overflow: hidden;
+            background: radial-gradient(ellipse at 78% 18%, rgba(36, 75, 151, .3), transparent 35%), radial-gradient(ellipse at 10% 60%, rgba(36, 52, 117, .2), transparent 38%), linear-gradient(135deg, #050a1b 0%, #091735 48%, #060d23 100%) }
+        .shell:before, .shell:after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50% }
+        .shell:before { width: 520px; height: 520px; right: -200px; top: 140px; background: radial-gradient(circle, rgba(36, 137, 255, .14), transparent 68%) }
+        .shell:after { width: 460px; height: 460px; left: -230px; top: 1300px; background: radial-gradient(circle, rgba(105, 75, 255, .13), transparent 70%) }
+
+        /* header */
+        .hd { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(18px, 5vw, 76px); border-bottom: 1px solid rgba(145, 198, 255, .09); background: rgba(4, 11, 29, .42); backdrop-filter: blur(16px) }
+        .brand { display: flex; flex-direction: column; gap: 5px; padding: 11px 16px; border: 1px solid rgba(166, 219, 255, .3); border-radius: 13px; background: linear-gradient(110deg, rgba(9, 22, 57, .8), rgba(28, 48, 100, .42)); box-shadow: 0 10px 32px #02081766 }
+        .brand strong { font: 800 .95rem 'Orbitron', sans-serif; letter-spacing: .13em; color: #f6fbff; text-shadow: 0 0 15px #63eaff55 }
+        .brand span { font-size: .58rem; letter-spacing: .22em; color: #a9c8ef; text-transform: uppercase }
+        .menu-wrap { position: relative }
+        #menu-btn { display: flex; align-items: center; gap: 11px; padding: 13px 17px; border: 1px solid rgba(155, 218, 255, .38); border-radius: 12px; background: rgba(10, 24, 59, .72); color: #f4f9ff; font: 700 .72rem 'Orbitron', sans-serif; letter-spacing: .13em; cursor: pointer; transition: .25s }
+        #menu-btn:hover, #menu-btn[aria-expanded="true"] { border-color: #79efff; box-shadow: 0 0 20px #48dfff4d; color: #8ff4ff }
+        .burger { width: 17px; display: grid; gap: 4px }
+        .burger i { height: 2px; width: 17px; background: #8beeff; border-radius: 4px; transition: .25s }
+        #menu-btn[aria-expanded="true"] .burger i:first-child { transform: translateY(3px) rotate(45deg) }
+        #menu-btn[aria-expanded="true"] .burger i:last-child { transform: translateY(-3px) rotate(-45deg) }
+        .menu { position: absolute; right: 0; top: calc(100% + 12px); width: min(300px, calc(100vw - 36px)); padding: 10px; border: 1px solid rgba(129, 211, 255, .32); border-radius: 16px; background: rgba(5, 15, 41, .97); backdrop-filter: blur(22px); box-shadow: 0 20px 55px #020817c9; display: grid; gap: 4px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .22s }
+        .menu.open { opacity: 1; visibility: visible; transform: none }
+        .menu a { padding: 12px 14px; border: 1px solid transparent; border-radius: 9px; color: #c7d9f6; font-size: .85rem; transition: .2s }
+        .menu a:hover, .menu a[aria-current="page"] { color: #fff; border-color: #63e8ff; background: #4ccff018; box-shadow: inset 0 0 18px #42dfff0c }
+
+        main { position: relative; z-index: 1; max-width: 1360px; margin: auto; padding: clamp(46px, 7vw, 96px) clamp(20px, 6vw, 100px) 70px }
+
+        /* hero */
+        .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: clamp(32px, 6vw, 90px); align-items: end; padding-bottom: clamp(48px, 7vw, 90px) }
+        .kicker { display: flex; align-items: center; gap: 13px; margin-bottom: 22px; color: #83eaff; font: 700 .66rem 'Orbitron', sans-serif; letter-spacing: .24em; text-transform: uppercase }
+        .kicker:before { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, #55dfff, #9b7cff); box-shadow: 0 0 12px #55dfff }
+        .hero h1 { font: 800 clamp(2.5rem, 5.6vw, 5.2rem)/.99 'Syne', sans-serif; letter-spacing: -.05em; color: #f5f8ff }
+        .hero h1 span { display: block; margin-top: 8px; background: linear-gradient(100deg, #a4efff 0%, #78bfff 48%, #a99aff 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
+        .hero p { margin-top: 24px; max-width: 600px; color: #a9bddc; line-height: 1.85; font-size: .98rem }
+        .index { display: grid; gap: 10px }
+        .index small { font: 700 .6rem 'Orbitron', sans-serif; letter-spacing: .22em; color: #7eeaff; margin-bottom: 4px }
+        .index a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 18px; border: 1px solid rgba(126, 208, 255, .2); border-radius: 12px; background: linear-gradient(120deg, rgba(26, 57, 108, .42), rgba(14, 26, 63, .55)); color: #dcecff; font: 600 .95rem 'Space Grotesk', sans-serif; transition: .25s }
+        .index a em { font: normal 700 .62rem 'Orbitron', sans-serif; color: #83eaff; letter-spacing: .14em }
+        .index a:hover { border-color: #79efff; box-shadow: 0 0 20px #48dfff30; color: #fff; transform: translateX(4px) }
+
+        /* project */
+        .pj { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(28px, 4.5vw, 64px); align-items: start; padding: clamp(34px, 5vw, 56px) 0; border-top: 1px solid rgba(145, 198, 255, .14) }
+        .pj:nth-of-type(even) .media { order: 2 }
+        .media { position: sticky; top: 24px }
+        .frame { position: relative; overflow: hidden; border: 1px solid rgba(129, 205, 255, .28); border-radius: 20px; background: linear-gradient(145deg, rgba(16, 37, 83, .96), rgba(5, 13, 34, .98)); box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 40px rgba(41, 125, 221, .1) }
+        .frame video { display: block; width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #030816 }
+        .frame img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover }
+        .art { aspect-ratio: 16/10; display: grid; place-items: center; text-align: center; padding: 24px; background: radial-gradient(circle at 25% 20%, rgba(84, 220, 255, .22), transparent 45%), radial-gradient(circle at 80% 85%, rgba(145, 110, 255, .26), transparent 50%), linear-gradient(145deg, #11265b, #091433) }
+        .art b { display: block; font: 800 clamp(2.4rem, 5vw, 4rem)/1 'Syne', sans-serif; letter-spacing: -.04em; background: linear-gradient(100deg, #b6f3ff, #8d9cff); -webkit-background-clip: text; background-clip: text; color: transparent }
+        .art span { display: block; margin-top: 12px; font: 700 .62rem 'Orbitron', sans-serif; letter-spacing: .22em; color: #8fb5e4 }
+        .cap { padding: 12px 16px; border-top: 1px solid rgba(129, 205, 255, .16); font: 700 .58rem 'Orbitron', sans-serif; letter-spacing: .18em; color: #8eaad2; display: flex; justify-content: space-between; gap: 10px }
+        .num { display: flex; align-items: baseline; gap: 14px; color: #83eaff; font: 700 .66rem 'Orbitron', sans-serif; letter-spacing: .2em; text-transform: uppercase }
+        .num big { font: 800 clamp(2.6rem, 5vw, 4rem)/1 'Syne', sans-serif; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(131, 234, 255, .55) }
+        .pj h2 { margin-top: 6px; font: 800 clamp(2rem, 4.2vw, 3.5rem)/1.02 'Syne', sans-serif; letter-spacing: -.045em; color: #f5f8ff }
+        .tag { margin-top: 14px; color: #cfe3ff; font: 600 clamp(1.02rem, 1.7vw, 1.28rem)/1.5 'Space Grotesk', sans-serif }
+        .lead { margin-top: 14px; color: #a9bddc; line-height: 1.85; font-size: .95rem }
+        .blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px }
+        .blk { padding: 18px 18px 20px; border: 1px solid rgba(127, 193, 255, .16); border-radius: 14px; background: linear-gradient(110deg, rgba(14, 31, 70, .62), rgba(8, 19, 47, .6)) }
+        .blk.wide { grid-column: 1/-1 }
+        .blk h3 { margin-bottom: 8px; color: #7eeaff; font: 700 .62rem 'Orbitron', sans-serif; letter-spacing: .2em; text-transform: uppercase }
+        .blk p { color: #c3d5ef; line-height: 1.75; font-size: .92rem }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px }
+        .chips span { padding: 8px 13px; border: 1px solid rgba(126, 208, 255, .22); border-radius: 999px; background: linear-gradient(120deg, rgba(26, 57, 108, .48), rgba(14, 26, 63, .58)); color: #c8e8ff; font: 600 .64rem 'Orbitron', sans-serif; letter-spacing: .08em }
+        .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px }
+        .btn { min-height: 47px; padding: 0 20px; display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(120, 222, 255, .48); border-radius: 10px; background: linear-gradient(110deg, rgba(27, 94, 146, .48), rgba(42, 48, 112, .52)); color: #effaff; font: 700 .68rem 'Orbitron', sans-serif; letter-spacing: .08em; text-transform: uppercase; transition: .28s; box-shadow: 0 8px 24px rgba(1, 8, 25, .24) }
+        .btn:hover { transform: translateY(-3px); border-color: #8af2ff; box-shadow: 0 0 22px rgba(66, 208, 255, .22), 0 10px 28px rgba(1, 8, 25, .3) }
+        .btn.alt { background: rgba(9, 22, 54, .52); border-color: rgba(167, 193, 233, .28); color: #c6d7f1 }
+        .btn.alt:hover { border-color: #9c9aff; color: #fff; box-shadow: 0 0 22px rgba(137, 112, 255, .2) }
+
+        /* footer */
+        footer {  position: relative; z-index: 2; padding: 64px clamp(22px, 7vw, 105px) 24px; background: linear-gradient(180deg, #111d49, #09132f 85%); border-top: 1px solid rgba(137, 208, 255, .3); box-shadow: 0 -18px 55px #07132b55 }
+        .f-in { max-width: 1320px; margin: auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 55px; align-items: center }
+        .eyebrow { font: 700 .65rem 'Orbitron', sans-serif; letter-spacing: .24em; color: #7eeeff }
+        .f-copy h2 { margin-top: 15px; font: 800 clamp(2rem, 4vw, 3.4rem)/1.06 'Syne', sans-serif; color: #f6faff; letter-spacing: -.04em }
+        .f-copy h2 span { color: #8befff; text-shadow: 0 0 22px #55dfff66 }
+        .f-copy p { max-width: 440px; margin-top: 16px; color: #afc3e4; font-size: .9rem; line-height: 1.8 }
+        .socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+        .sc { position: relative; isolation: isolate; overflow: hidden; min-height: 132px; padding: 22px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; border: 1px solid rgba(157, 198, 246, .3); border-radius: 15px; background: linear-gradient(145deg, rgba(42, 67, 126, .48), rgba(12, 25, 61, .88)); color: #f4f9ff; transition: transform .28s, border-color .28s, box-shadow .28s }
+        .sc:before { content: ""; position: absolute; z-index: -1; inset: -2px; border-radius: inherit; background: linear-gradient(120deg, #43eaff, #8068ff, #ff58c8, #43eaff); background-size: 300% 300%; opacity: 0; transition: opacity .28s; animation: rgb 5s linear infinite }
+        .sc:after { content: ""; position: absolute; z-index: -1; inset: 1px; border-radius: 14px; background: linear-gradient(145deg, #172c5b, #0b1738) }
+        .sc:hover { transform: translateY(-7px); border-color: transparent; box-shadow: 0 0 24px #4bdfff36, 0 0 36px #865cff24 }
+        .sc:hover:before { opacity: 1 }
+        .sc .top { display: flex; justify-content: space-between; align-items: center; font: 800 clamp(.82rem, 1.2vw, 1rem) 'Orbitron', sans-serif; letter-spacing: .14em }
+        .sc .top i { font-style: normal; color: #83eaff }
+        .sc small { color: #a9bfdf; font-size: .72rem; letter-spacing: .04em }
+        .sc:hover .top { color: #8ff5ff }
+        @keyframes rgb { to { background-position: 300% 50% } }
+        .f-bot { max-width: 1320px; margin: 46px auto 0; padding-top: 19px; border-top: 1px solid #c2d9ff20; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: #8ea5ca; font-size: .65rem; letter-spacing: .1em }
+        .f-bot a { color: #a9c9ee; transition: color .2s }
+        .f-bot a:hover { color: #80efff; text-shadow: 0 0 12px #54eaff }
+
+        .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s, transform .8s }
+        .rv.in { opacity: 1; transform: none }
+
+        @media(max-width:900px) {
+            .hero, .pj, .f-in { grid-template-columns: 1fr }
+            .pj:nth-of-type(even) .media { order: 0 }
+            .media { position: static }
+            .f-in { gap: 30px }
+        }
+        @media(max-width:680px) {
+            .hd { padding: 14px 16px }
+            .brand { padding: 9px 10px }
+            .brand strong { font-size: .7rem; letter-spacing: .08em }
+            .brand span { font-size: .48rem }
+            .blocks { grid-template-columns: 1fr }
+            .socials { grid-template-columns: 1fr }
+            .sc { min-height: 88px }
+            footer { padding: 45px 20px 22px }
+            .btn { width: 100%; justify-content: center }
+        }
+        @media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important } .rv { opacity: 1; transform: none } }
+    </style>
+</head>
+
+<body id="top">
+    <div class="shell">
+        <header class="hd">
+            <section class="brand">
+                <strong>TECHO'S WORLD</strong>
+                <span>ENTER THE DIGITAL UNIVERSE</span>
+            </section>
+            <div class="menu-wrap">
+                <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+                    <span class="burger" aria-hidden="true"><i></i><i></i></span> MENU
+                </button>
+                <nav class="menu" id="menu" aria-label="Main navigation">
+                    <a href="index.html">01 &nbsp; Discover</a>
+                    <a href="about.html">02 &nbsp; The Developer</a>
+                    <a href="journey.html">03 &nbsp; The Journey</a>
+                    <a href="projects.html" aria-current="page">04 &nbsp; Showcase</a>
+                    <a href="expertise.html">05 &nbsp; Craft &amp; Technology</a>
+                    <a href="leadership.html">06 &nbsp; Beyond Code</a>
+                    <a href="contact.html">07 &nbsp; Connect</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- INTRO -->
+            <section class="hero">
+                <div>
+                    <div class="kicker">THE ENGINEERING ARCHIVE / 2026</div>
+                    <h1>BUILT TO SOLVE.<span>DESIGNED TO MATTER.</span></h1>
+                    <p>Every great creation begins with a question, and every meaningful project begins with a problem. Explore four ideas, the challenges behind them, and the engineering that brings them to life.</p>
+                </div>
+                <nav class="index" aria-label="Projects">
+                    <small>04 PROJECTS · INFINITE POSSIBILITIES</small>
+                    <a href="#lifelink"><span>Life+Link</span><em>01</em></a>
+                    <a href="#borrowbox"><span>BorrowBox</span><em>02</em></a>
+                    <a href="#mediroot"><span>MediRoot</span><em>03</em></a>
+                    <a href="#ecoride"><span>EcoRide</span><em>04</em></a>
+                </nav>
+            </section>
+
+            <!-- 01 LIFE+LINK -->
+            <article class="pj rv" id="lifelink">
+                <div class="media">
+                    <div class="frame">
+                        <div class="art"><div><b>LIFE+LINK</b><span>HEALTHCARE · EMERGENCY RESPONSE</span></div></div>
+                        <div class="cap"><span>LIVE APPLICATION</span><span>PYTHON · STREAMLIT · SQLITE · REPORTLAB · PYQRCODE · HASHLIB</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="num"><big>01</big>Flagship project</div>
+                    <h2>LIFE + LINK</h2>
+                    <p class="tag">Connecting urgency with the power to save lives.</p>
+                    <p class="lead">Finding a suitable blood donor during an emergency can become a critical challenge. Life+Link simplifies blood donor discovery and coordination through a centralized digital platform.</p>
+                    <div class="blocks">
+                        <div class="blk"><h3>The Problem</h3><p>During medical emergencies, finding suitable blood donors and coordinating requests is difficult because communication is fragmented and hard to access.</p></div>
+                        <div class="blk"><h3>The Solution</h3><p>A dedicated platform that makes blood donor discovery and request coordination more accessible through a streamlined digital experience.</p></div>
+                        <div class="blk wide"><h3>Why Life+Link?</h3><p>Rather than replacing existing government blood-bank services such as e-RaktKosh, Life+Link focuses on a dedicated donor discovery and coordination experience.</p></div>
+                        <div class="blk wide"><h3>Built with</h3><div class="chips"><span>Python</span><span>Streamlit</span><span>SQLite</span><span>ReportLab</span><span>PyQRCode</span><span>hashlib</span></div></div>
+                    </div>
+                    <div class="acts">
+                        <a class="btn" href="https://life-link-mcqqzdmscwr2xh8vtckhnz.streamlit.app/" target="_blank" rel="noopener noreferrer">Live application ↗</a>
+                        <a class="btn alt" href="images/projects/Life+Link.pptx" download>Presentation</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 02 BORROWBOX -->
+            <article class="pj rv" id="borrowbox">
+                <div class="media">
+                    <div class="frame">
+                        <div class="art"><div><b>BORROWBOX</b><span>COMMUNITY · RESOURCE SHARING</span></div></div>
+                        <div class="cap"><span>WEB APPLICATION</span><span>RESOURCE SHARING</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="num"><big>02</big>Community platform</div>
+                    <h2>BORROWBOX</h2>
+                    <p class="tag">Access matters more than ownership.</p>
+                    <p class="lead">A book and resource borrowing and sharing platform designed to make useful resources more accessible to the people around you.</p>
+                    <div class="blocks">
+                        <div class="blk"><h3>The Problem</h3><p>Useful books and learning resources can sit unused while others struggle to get access to the same materials.</p></div>
+                        <div class="blk"><h3>The Solution</h3><p>A platform where resources are listed, discovered and borrowed, so what one person already owns can help someone else.</p></div>
+                        <div class="blk wide"><h3>What makes it different</h3><p>A structured resource-sharing experience focused on discovery, accessibility and borrowing.</p></div>
+                        <div class="blk wide"><h3>Built with</h3><div class="chips"><span>To be updated</span></div></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 03 MEDIROOT -->
+            <article class="pj rv" id="mediroot">
+                <div class="media">
+                    <div class="frame">
+                       
+                        <video controls preload="metadata" playsinline poster="images/projects/mediroot.jpg">
+                            <source src="images/projects/MediRoot.mp4" type="video/mp4">
+                            Your browser does not support video playback.
+                        </video>
+                        <div class="cap"><span>PROJECT DEMONSTRATION</span><span>VIDEO</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="num"><big>03</big>Healthcare technology</div>
+                    <h2>MEDIROOT</h2>
+                    <p class="tag">A technology-driven idea in the world of healthcare.</p>
+                    <p class="lead">MediRoot brings medicine and herbal care guidance together in one web application, designed to be understood by people in their own language.</p>
+                    <div class="blocks">
+                        <div class="blk"><h3>The Problem</h3><p>Clear, easy-to-understand guidance about medicines and home care is not always within reach, especially in a person's own language.</p></div>
+                        <div class="blk"><h3>The Solution</h3><p>One application that offers medicine and herbal care guidance, with a medicine scanner, an assistant chatbot and a doctors section.</p></div>
+                        <div class="blk wide"><h3>Key features</h3><div class="chips"><span>English · Hindi · Marathi</span><span>Medicine scanner</span><span>Chatbot</span><span>Doctors</span></div></div>
+                    </div>
+                    <div class="acts">
+                        <a class="btn" href="https://mediroot.vercel.app/" target="_blank" rel="noopener noreferrer">Live application ↗</a>
+                        <a class="btn alt" href="images/projects/MediRoot.pptx" download>Presentation</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 04 ECORIDE -->
+            <article class="pj rv" id="ecoride">
+                <div class="media">
+                    <div class="frame">
+                        <video controls preload="metadata" playsinline poster="images/projects/ecoride.jpg">
+                            <source src="images/projects/eco ride.mp4" type="video/mp4">
+                            Your browser does not support video playback.
+                        </video>
+                        <div class="cap"><span>PROJECT DEMONSTRATION</span><span>VIDEO</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="num"><big>04</big>Sustainable mobility</div>
+                    <h2>ECO RIDE</h2>
+                    <p class="tag">The future isn't just about moving faster. It's about moving smarter.</p>
+                    <div class="blocks">
+                        <div class="blk wide"><h3>Beyond the project</h3><p>Sustainable mobility is becoming an important part of India's transportation vision. EcoRide explores this broader direction through its own project concept.</p></div>
+                    </div>
+                    <div class="acts">
+                        <a class="btn alt" href="images/projects/EcoRide.pptx" download>Presentation</a>
+                    </div>
+                </div>
+            </article>
+        </main>
+    </div>
+
+  <footer class="index-footer">
+        <div class="footer-inner">
+            <div class="footer-copy">
+                <div class="footer-eyebrow">WHEN IDEAS MEET EXECUTION</div>
+                <h2>Let's build something<br><span>Extraordinary.</span></h2>
+                <p>Open to meaningful collaborations, exciting opportunities and ideas worth bringing to life. Let's
+                    connect.</p>
+            </div>
+            <nav class="footer-socials" aria-label="Social links">
+                <a class="social-card" href="https://www.linkedin.com/in/harshdip-patil-77923733b/" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="social-top"><span class="social-icon">LINKEDIN</span><span
+                            class="social-arrow">↗</span></span>
+                    <span><strong></strong><small>Connect professionally</small></span>
+                </a>
+                <a class="social-card" href="https://github.com/harshdip115491" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="social-top"><span class="social-icon">GITHUB</span><span
+                            class="social-arrow">↗</span></span>
+                    <span><strong> </strong><small>Explore my code</small></span>
+                </a>
+                <a class="social-card" href="mailto:patilharsdip115491@gmail.com">
+                    <span class="social-top"><span class="social-icon">EMAIL</span><span
+                            class="social-arrow">↗</span></span>
+                    <span><strong></strong><small>Send me a message</small></span>
+                </a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 HARSHDIP PRAMOD PATIL · ALL RIGHTS RESERVED</span>
+            <a href="#top">BACK TO TOP ↑</a>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const b = document.getElementById('menu-btn'), m = document.getElementById('menu');
+            const close = () => { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false') };
+            b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!o)); m.classList.toggle('open', !o) });
+            document.addEventListener('pointerdown', e => { if (!m.contains(e.target) && !b.contains(e.target)) close() });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') close() });
+            m.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+            /* gentle reveal on scroll */
+            const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 });
+            document.querySelectorAll('.rv').forEach(el => io.observe(el));
+        })();
+    </script>
+</body>
+
+</html>

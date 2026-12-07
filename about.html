@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07132f">
+    <meta name="description"
+        content="Meet the mind behind Techo's World — a developer building with curiosity, code and an engineering mindset.">
+    <title>The Developer | TECHO'S WORLD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ABOUT PAGE ONLY — keeps the shared stylesheet and other pages untouched */
+        :root {
+            --about-ink: #eaf3ff;
+            --about-muted: #a9bddc;
+            --about-cyan: #80efff;
+            --about-navy: #07132f;
+            --about-line: rgba(129, 205, 255, .2)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body.about-page {
+            margin: 0 !important;
+            padding: 0 !important;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: #050b1d !important;
+            color: var(--about-ink);
+            font-family: 'Space Grotesk', sans-serif
+        }
+
+        body.about-page a {
+            text-decoration: none
+        }
+
+        .about-shell {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 78% 34%, rgba(36, 75, 151, .3), transparent 35%), radial-gradient(ellipse at 12% 78%, rgba(36, 52, 117, .2), transparent 38%), linear-gradient(135deg, #050a1b 0%, #091735 48%, #060d23 100%)
+        }
+
+        .about-shell:before,
+        .about-shell:after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            pointer-events: none;
+            border-radius: 50%;
+            filter: blur(2px)
+        }
+
+        .about-shell:before {
+            width: 480px;
+            height: 480px;
+            right: -190px;
+            top: 120px;
+            background: radial-gradient(circle, rgba(36, 137, 255, .14), transparent 68%)
+        }
+
+        .about-shell:after {
+            width: 420px;
+            height: 420px;
+            left: -220px;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(105, 75, 255, .13), transparent 70%)
+        }
+
+        .about-header {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            padding: 22px clamp(18px, 5vw, 76px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(145, 198, 255, .09);
+            background: rgba(4, 11, 29, .42);
+            backdrop-filter: blur(16px)
+        }
+
+        .about-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 11px 16px;
+            border: 1px solid rgba(166, 219, 255, .3);
+            border-radius: 13px;
+            background: linear-gradient(110deg, rgba(9, 22, 57, .8), rgba(28, 48, 100, .42));
+            box-shadow: 0 10px 32px #02081766;
+            color: #fff
+        }
+
+        .about-brand strong {
+            font: 800 .95rem 'Orbitron', sans-serif;
+            letter-spacing: .13em;
+            color: #f6fbff;
+            text-shadow: 0 0 15px #63eaff55
+        }
+
+        .about-brand span {
+            font-size: .58rem;
+            letter-spacing: .22em;
+            color: #a9c8ef;
+            text-transform: uppercase
+        }
+
+        .about-menu-wrap {
+            position: relative
+        }
+
+        #about-menu-button {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 13px 17px;
+            border: 1px solid rgba(155, 218, 255, .38);
+            border-radius: 12px;
+            background: rgba(10, 24, 59, .72);
+            backdrop-filter: blur(14px);
+            color: #f4f9ff;
+            font: 700 .72rem 'Orbitron', sans-serif;
+            letter-spacing: .13em;
+            cursor: pointer;
+            transition: .25s
+        }
+
+        #about-menu-button:hover,
+        #about-menu-button[aria-expanded="true"] {
+            border-color: #79efff;
+            box-shadow: 0 0 20px #48dfff4d;
+            color: #8ff4ff
+        }
+
+        .about-hamburger {
+            width: 17px;
+            display: grid;
+            gap: 4px
+        }
+
+        .about-hamburger i {
+            height: 2px;
+            width: 17px;
+            background: #8beeff;
+            border-radius: 4px;
+            transition: .25s
+        }
+
+        #about-menu-button[aria-expanded="true"] .about-hamburger i:first-child {
+            transform: translateY(3px) rotate(45deg)
+        }
+
+        #about-menu-button[aria-expanded="true"] .about-hamburger i:last-child {
+            transform: translateY(-3px) rotate(-45deg)
+        }
+
+        .about-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            width: min(300px, calc(100vw - 36px));
+            padding: 10px;
+            border: 1px solid rgba(129, 211, 255, .32);
+            border-radius: 16px;
+            background: rgba(5, 15, 41, .97);
+            backdrop-filter: blur(22px);
+            box-shadow: 0 20px 55px #020817c9;
+            display: grid;
+            gap: 4px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: .22s
+        }
+
+        .about-menu.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0)
+        }
+
+        .about-menu a {
+            padding: 12px 14px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            color: #c7d9f6;
+            font-size: .85rem;
+            transition: .2s
+        }
+
+        .about-menu a:hover,
+        .about-menu a[aria-current="page"] {
+            color: #fff;
+            border-color: #63e8ff;
+            background: #4ccff018;
+            box-shadow: inset 0 0 18px #42dfff0c
+        }
+
+        .about-main {
+            position: relative;
+            z-index: 1;
+            max-width: 1440px;
+            margin: auto;
+            padding: clamp(52px, 8vw, 108px) clamp(22px, 7vw, 110px) 80px
+        }
+
+        .about-hero {
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(320px, .82fr);
+            align-items: center;
+            gap: clamp(45px, 7vw, 110px)
+        }
+
+        .about-copy {
+            max-width: 720px;
+            animation: aboutRise .85s both
+        }
+
+        .about-kicker {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 24px;
+            color: #83eaff;
+            font: 700 .66rem 'Orbitron', sans-serif;
+            letter-spacing: .24em;
+            text-transform: uppercase
+        }
+
+        .about-kicker:before {
+            content: "";
+            width: 34px;
+            height: 1px;
+            background: linear-gradient(90deg, #55dfff, #9b7cff);
+            box-shadow: 0 0 12px #55dfff
+        }
+
+        .about-copy h1 {
+            max-width: 760px;
+            font: 800 clamp(2.65rem, 5.4vw, 5.35rem)/.99 'Syne', sans-serif;
+            letter-spacing: -.055em;
+            color: #f5f8ff;
+            text-wrap: balance
+        }
+
+        .about-copy h1 span {
+            display: block;
+            margin-top: 8px;
+            background: linear-gradient(100deg, #a4efff 0%, #78bfff 48%, #a99aff 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 18px rgba(83, 193, 255, .2))
+        }
+
+        .about-subtitle {
+            margin-top: 25px;
+            max-width: 620px;
+            color: #d4e4ff;
+            font: 600 clamp(1rem, 1.5vw, 1.28rem)/1.55 'Space Grotesk', sans-serif
+        }
+
+        .about-description {
+            margin-top: 16px;
+            max-width: 610px;
+            color: #9fb4d5;
+            font-size: .96rem;
+            line-height: 1.9
+        }
+
+        .about-description strong {
+            color: #e5f7ff;
+            font-weight: 700
+        }
+
+        .about-focus {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 25px
+        }
+
+        .focus-chip {
+            padding: 9px 13px;
+            border: 1px solid rgba(126, 208, 255, .2);
+            border-radius: 999px;
+            background: linear-gradient(120deg, rgba(26, 57, 108, .48), rgba(14, 26, 63, .58));
+            color: #c8e8ff;
+            font: 600 .66rem 'Orbitron', sans-serif;
+            letter-spacing: .08em;
+            box-shadow: inset 0 0 16px rgba(86, 183, 255, .035)
+        }
+
+        .about-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 34px
+        }
+
+        .about-button {
+            min-height: 49px;
+            padding: 0 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(120, 222, 255, .48);
+            border-radius: 10px;
+            background: linear-gradient(110deg, rgba(27, 94, 146, .48), rgba(42, 48, 112, .52));
+            color: #effaff;
+            font: 700 .7rem 'Orbitron', sans-serif;
+            letter-spacing: .08em;
+            transition: .28s;
+            box-shadow: 0 8px 24px rgba(1, 8, 25, .24)
+        }
+
+        .about-button:hover {
+            transform: translateY(-3px);
+            border-color: #8af2ff;
+            background: linear-gradient(110deg, rgba(28, 131, 174, .65), rgba(76, 62, 160, .68));
+            box-shadow: 0 0 22px rgba(66, 208, 255, .2), 0 10px 28px rgba(1, 8, 25, .3)
+        }
+
+        .about-button.secondary {
+            background: rgba(9, 22, 54, .52);
+            border-color: rgba(167, 193, 233, .25);
+            color: #c6d7f1
+        }
+
+        .about-button.secondary:hover {
+            border-color: #9c9aff;
+            color: #fff;
+            box-shadow: 0 0 22px rgba(137, 112, 255, .18)
+        }
+
+        .portrait-column {
+            position: relative;
+            justify-self: end;
+            width: min(100%, 440px);
+            animation: aboutRise 1s .12s both
+        }
+
+        .portrait-orbit {
+            position: absolute;
+            inset: -34px -25px -25px -35px;
+            border: 1px solid rgba(92, 190, 255, .13);
+            border-radius: 48% 52% 45% 55%;
+            transform: rotate(-8deg);
+            pointer-events: none
+        }
+
+        .portrait-orbit:before,
+        .portrait-orbit:after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px)
+        }
+
+        .portrait-orbit:before {
+            width: 7px;
+            height: 7px;
+            top: 12%;
+            right: 12%;
+            background: #83efff;
+            box-shadow: 0 0 16px 5px #4edbff88
+        }
+
+        .portrait-orbit:after {
+            width: 5px;
+            height: 5px;
+            left: 7%;
+            bottom: 18%;
+            background: #a48bff;
+            box-shadow: 0 0 15px 5px #896aff88
+        }
+
+        .portrait-frame {
+            position: relative;
+            isolation: isolate;
+            padding: 7px;
+            border-radius: 25px;
+            background: linear-gradient(145deg, rgba(16, 37, 83, .96), rgba(5, 13, 34, .98));
+            box-shadow: 0 30px 90px rgba(0, 0, 0, .52), 0 0 45px rgba(41, 125, 221, .13);
+            transform: perspective(1100px) rotateY(-5deg) rotateX(1deg);
+            transition: transform .55s cubic-bezier(.2, .8, .2, 1), box-shadow .45s
+        }
+
+        .portrait-frame:before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: -2px;
+            border-radius: 27px;
+            padding: 2px;
+            background: conic-gradient(from var(--portrait-angle, 0deg), #153a78, #3ca9ff, #91eaff, #6259d6, #153a78);
+            animation: portraitSpin 7s linear infinite;
+            opacity: .9
+        }
+
+        .portrait-frame:after {
+            content: "";
+            position: absolute;
+            z-index: -2;
+            inset: -18px;
+            border-radius: 35px;
+            background: radial-gradient(ellipse, rgba(36, 133, 255, .22), transparent 68%);
+            filter: blur(13px);
+            opacity: .75;
+            transition: opacity .4s
+        }
+
+        .portrait-frame:hover {
+            transform: perspective(1100px) rotateY(0deg) rotateX(0deg) translateY(-7px);
+            box-shadow: 0 35px 95px rgba(0, 0, 0, .58), 0 0 55px rgba(54, 157, 255, .25)
+        }
+
+        .portrait-frame:hover:after {
+            opacity: 1
+        }
+
+        .portrait-frame img {
+            display: block;
+            width: 100%;
+            height: clamp(420px, 48vw, 570px);
+            object-fit: cover;
+            object-position: center 34%;
+            border-radius: 19px;
+            filter: grayscale(1) contrast(1.08) brightness(.91);
+            transition: filter .5s, transform .65s
+        }
+
+        .portrait-frame:hover img {
+            filter: grayscale(1) contrast(1.12) brightness(1.04);
+            transform: scale(1.012)
+        }
+
+        .portrait-caption {
+            position: absolute;
+            left: 22px;
+            right: 22px;
+            bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 12px;
+            padding: 13px 15px;
+            border: 1px solid rgba(168, 218, 255, .18);
+            border-radius: 12px;
+            background: rgba(4, 13, 34, .76);
+            backdrop-filter: blur(12px)
+        }
+
+        .portrait-caption strong {
+            display: block;
+            color: #f1f8ff;
+            font: 700 .65rem 'Orbitron', sans-serif;
+            letter-spacing: .13em
+        }
+
+        .portrait-caption small {
+            display: block;
+            margin-top: 5px;
+            color: #9eb8dc;
+            font-size: .68rem;
+            letter-spacing: .04em
+        }
+
+        .portrait-caption em {
+            color: #83eaff;
+            font: normal 700 .58rem 'Orbitron', sans-serif;
+            letter-spacing: .13em;
+            white-space: nowrap
+        }
+
+        .about-manifesto {
+            position: relative;
+            margin-top: 40px;
+            padding: 25px 28px;
+            border: 1px solid rgba(127, 193, 255, .16);
+            border-radius: 18px;
+            background: linear-gradient(110deg, rgba(14, 31, 70, .7), rgba(8, 19, 47, .64));
+            box-shadow: inset 0 1px rgba(255, 255, 255, .035), 0 20px 55px rgba(0, 0, 0, .18);
+            overflow: hidden
+        }
+
+        .about-manifesto:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 18%;
+            bottom: 18%;
+            width: 2px;
+            background: linear-gradient(180deg, transparent, #5be5ff, #9c80ff, transparent);
+            box-shadow: 0 0 15px #5be5ff
+        }
+
+        .manifesto-label {
+            color: #7eeaff;
+            font: 700 .61rem 'Orbitron', sans-serif;
+            letter-spacing: .2em
+        }
+
+        .about-manifesto p {
+            margin-top: 10px;
+            max-width: 1050px;
+            color: #c3d5ef;
+            font-size: clamp(.95rem, 1.5vw, 1.14rem);
+            line-height: 1.8
+        }
+
+        .about-manifesto strong {
+            color: #f1faff
+        }
+
+        .about-footer {
+            position: relative;
+            z-index: 2;
+            padding: 64px clamp(22px, 7vw, 105px) 24px;
+            background: linear-gradient(180deg, #111d49, #09132f 85%);
+            border-top: 1px solid rgba(137, 208, 255, .3);
+            box-shadow: 0 -18px 55px #07132b55
+        }
+
+        .footer-inner {
+            max-width: 1320px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 55px;
+            align-items: center
+        }
+
+        .footer-eyebrow {
+            font: 700 .65rem 'Orbitron', sans-serif;
+            letter-spacing: .24em;
+            color: #7eeeff
+        }
+
+        .footer-copy h2 {
+            margin-top: 15px;
+            font: 800 clamp(2rem, 4vw, 3.4rem)/1.06 'Syne', sans-serif;
+            color: #f6faff;
+            letter-spacing: -.04em
+        }
+
+        .footer-copy h2 span {
+            color: #8befff;
+            text-shadow: 0 0 22px #55dfff66
+        }
+
+        .footer-copy p {
+            max-width: 440px;
+            margin-top: 16px;
+            color: #afc3e4;
+            font-size: .9rem;
+            line-height: 1.8
+        }
+
+        .footer-socials {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .social-card {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-height: 132px;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 11px;
+            border: 1px solid rgba(157, 198, 246, .3);
+            border-radius: 15px;
+            background: linear-gradient(145deg, rgba(42, 67, 126, .48), rgba(12, 25, 61, .88));
+            color: #f4f9ff;
+            transition: transform .28s, border-color .28s, box-shadow .28s
+        }
+
+        .social-card:before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: -2px;
+            border-radius: inherit;
+            background: linear-gradient(120deg, #43eaff, #8068ff, #ff58c8, #43eaff);
+          
+            background-size: 300% 300%;
+            opacity: 0;
+            transition: opacity .28s;
+            animation: rgbBorder 5s linear infinite
+        }
+
+        .social-card:after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 1px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #172c5b, #0b1738)
+        }
+
+        .social-card:hover {
+            transform: translateY(-7px);
+            border-color: transparent;
+            box-shadow: 0 0 24px #4bdfff36, 0 0 36px #865cff24, inset 0 0 20px #53eaff0c
+        }
+
+        .social-card:hover:before {
+            opacity: 1
+        }
+
+        .social-word {
+            font: 800 clamp(.9rem, 1.3vw, 1.12rem) 'Orbitron', sans-serif;
+            letter-spacing: .16em;
+            color: #f4fbff;
+            text-shadow: 0 0 14px #65eaff35;
+            transition: .25s
+        }
+
+        .social-caption {
+            font: 500 .72rem 'Space Grotesk', sans-serif;
+            letter-spacing: .04em;
+            color: #a9bfdf;
+            transition: .25s
+        }
+
+        .social-card:hover .social-word {
+            color: #8ff5ff;
+            text-shadow: 0 0 18px #45eaff99
+        }
+
+        .social-card:hover .social-caption {
+            color: #e1faff
+        }
+
+        @keyframes rgbBorder {
+            0% {
+                background-position: 0% 50%
+            }
+
+            100% {
+                background-position: 300% 50%
+            }
+        }
+
+        .footer-bottom {
+            max-width: 1320px;
+            margin: 48px auto 0;
+            padding-top: 19px;
+            border-top: 1px solid #c2d9ff20;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: #8ea5ca;
+            font-size: .65rem;
+            letter-spacing: .1em
+        }
+
+        .footer-bottom a {
+            color: #a9c9ee;
+            transition: color .2s
+        }
+
+        .footer-bottom a:hover {
+            color: #80efff;
+            text-shadow: 0 0 12px #54eaff
+        }
+
+        @keyframes portraitSpin {
+            to {
+                --portrait-angle: 360deg
+            }
+        }
+
+        @property --portrait-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false
+        }
+
+        @keyframes aboutRise {
+            from {
+                opacity: 0;
+                transform: translateY(22px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @media(max-width:900px) {
+            .about-hero {
+                grid-template-columns: minmax(0, 1fr) minmax(270px, .78fr);
+                gap: 38px
+            }
+
+            .about-copy h1 {
+                font-size: clamp(2.45rem, 6vw, 4.4rem)
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 30px
+            }
+        }
+
+        @media(max-width:680px) {
+            .about-header {
+                padding: 14px 16px
+            }
+
+            .about-brand {
+                padding: 9px 10px
+            }
+
+            .about-brand strong {
+                font-size: .7rem;
+                letter-spacing: .08em
+            }
+
+            .about-brand span {
+                font-size: .48rem
+            }
+
+            .about-main {
+                padding: 55px 20px 58px
+            }
+
+            .about-hero {
+                min-height: 0;
+                grid-template-columns: 1fr;
+                gap: 42px
+            }
+
+            .about-copy {
+                order: 1
+            }
+
+            .portrait-column {
+                order: 2;
+                justify-self: center;
+                width: min(88%, 390px)
+            }
+
+            .about-copy h1 {
+                font-size: clamp(2.5rem, 11vw, 4rem)
+            }
+
+            .about-subtitle {
+                font-size: 1rem
+            }
+
+            .about-description {
+                font-size: .88rem
+            }
+
+            .portrait-frame {
+                transform: none
+            }
+
+            .portrait-frame img {
+                height: 460px
+            }
+
+            .about-manifesto {
+                margin-top: 48px;
+                padding: 22px
+            }
+
+            .footer-socials {
+                grid-template-columns: 1fr
+            }
+
+            .social-card {
+                min-height: 88px;
+                padding: 19px 20px
+            }
+
+            .about-footer {
+                padding: 45px 20px 22px
+            }
+
+            .footer-bottom {
+                margin-top: 32px;
+                font-size: .57rem;
+                line-height: 1.7
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important
+            }
+        }
+    </style>
+</head>
+
+<body class="about-page" id="topc">
+    <div class="about-shell">
+        <header class="about-header">
+            <section class="about-brand">
+
+
+                <!-- <a class="about-brand" href="index.html" aria-label="Techo's World home"> -->
+                <strong>TECHO'S WORLD</strong>
+                <span>ENTER THE DIGITAL UNIVERSE</span>
+            </section>
+            <div class="about-menu-wrap">
+                <button id="about-menu-button" type="button" aria-expanded="false" aria-controls="about-menu">
+                    <span class="about-hamburger" aria-hidden="true"><i></i><i></i></span> MENU
+                </button>
+                <nav class="about-menu" id="about-menu" aria-label="Main navigation">
+                    <a href="index.html">01 &nbsp; Discover</a>
+                    <a href="about.html" aria-current="page">02 &nbsp; The Developer</a>
+                    <a href="journey.html">03 &nbsp; The Journey</a>
+                    <a href="Projects.html">04 &nbsp; Showcase</a>
+                    <a href="Expertise.html">05 &nbsp; Craft &amp; Technology</a>
+                    <a href="Leadership.html">06 &nbsp; Beyond Code</a>
+                    <a href="Contact.html">07 &nbsp; Connect</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="about-main">
+            <section class="about-hero" aria-labelledby="about-title">
+                <div class="about-copy">
+                    <div class="about-kicker">THE DEVELOPER · BEHIND THE IDEAS</div>
+                    <h1 id="about-title">EVERY CREATION<br>HAS A MIND <span>BEHIND IT.</span></h1>
+                    <p class="about-description">
+                        I'm <strong>Harshdip Pramod Patil</strong> — a curious computer science student who enjoys
+                        turning ideas into useful, real-world technology. My long-term direction is Artificial
+                        Intelligence, and I want to build the skills to turn intelligent ideas into complete products.
+                    </p>
+                    <style>
+                    .about-description{
+                        text-align: justify;
+                    }
+                    </style>
+                    <!-- <div class="about-focus" aria-label="Current areas of focus"> 
+            <span class="focus-chip">FULL-STACK DEVELOPMENT</span>
+            <span class="focus-chip">C++ DSA</span>
+            <span class="focus-chip">Python</span>
+            <span class="focus-chip">Java</span>
+            
+          </div>-->
+                    <div class="about-actions">
+                        <a class="about-button" href="journey.html">EXPLORE MY JOURNEY <span
+                                aria-hidden="true"></span></a>
+                    </div>
+                </div>
+
+                <div class="portrait-column">
+                    <div class="portrait-orbit" aria-hidden="true"></div>
+                    <div class="portrait-frame">
+                        <img src="images/self1.jpeg" alt="Harshdip Pramod Patil portrait in black and white" width="800"
+                            height="760">
+                        <div class="portrait-caption">
+                            <div>
+                                <strong>THE MIND BEHIND THE CODE</strong>
+                                <small>Curiosity · Creativity · Engineering</small>
+                            </div>
+                            <em>BUILD / LEARN / REPEAT</em>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-manifesto" aria-label="My approach">
+                <div class="manifesto-label">THE PRINCIPLE I BUILD BY</div>
+                <p><strong>I'm not moving away from AI.</strong> I'm building the engineering foundation that will help
+                    me work with AI more effectively — from writing the interface to developing the logic and bringing
+                    an application to life.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="index-footer">
+        <div class="footer-inner">
+            <div class="footer-copy">
+                <div class="footer-eyebrow">WHEN IDEAS MEET EXECUTION</div>
+                <h2>Let's build something<br><span>Extraordinary.</span></h2>
+                <p>Open to meaningful collaborations, exciting opportunities and ideas worth bringing to life. Let's
+                    connect.</p>
+            </div>
+            <nav class="footer-socials" aria-label="Social links">
+                <a class="social-card" href="https://www.linkedin.com/in/harshdip-patil-77923733b/" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="social-top"><span class="social-icon">LINKEDIN</span><span
+                            class="social-arrow">↗</span></span>
+                    <span><strong></strong><small>Connect professionally</small></span>
+                </a>
+                <a class="social-card" href="https://github.com/harshdip115491" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="social-top"><span class="social-icon">GITHUB</span><span
+                            class="social-arrow">↗</span></span>
+                    <span><strong> </strong><small>Explore my code</small></span>
+                </a>
+                <a class="social-card" href="mailto:patilharsdip115491@gmail.com">
+                    <span class="social-top"><span class="social-icon">EMAIL</span><span
+                            class="social-arrow">↗</span></span>
+                    <span><strong></strong><small>Send me a message</small></span>
+                </a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 HARSHDIP PRAMOD PATIL · ALL RIGHTS RESERVED</span>
+            <a href="#topc">BACK TO TOP ↑</a>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const button = document.getElementById('about-menu-button');
+            const menu = document.getElementById('about-menu');
+            if (!button || !menu) return;
+            const closeMenu = () => {
+                menu.classList.remove('open');
+                button.setAttribute('aria-expanded', 'false');
+            };
+            button.addEventListener('click', () => {
+                const isOpen = button.getAttribute('aria-expanded') === 'true';
+                button.setAttribute('aria-expanded', String(!isOpen));
+                menu.classList.toggle('open', !isOpen);
+            });
+            document.addEventListener('pointerdown', event => {
+                if (!menu.contains(event.target) && !button.contains(event.target)) closeMenu();
+            });
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') closeMenu();
+            });
+            menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+        })();
+    </script>
+</body>
+
+</html>
